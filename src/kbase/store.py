@@ -7,7 +7,7 @@
 先删后插才能保证"一个文档的块，永远只有当前版本"。
 
 同时支持两种后端，靠 MILVUS_URI 区分：
-  http://127.0.0.1:19530   → docker compose 起的 Milvus Standalone（本机开发、生产）
+  http://127.0.0.1:19530   → docker compose 起的 Milvus Standalone（本地开发、生产）
   ./tmp/test.db            → milvus-lite，单文件、免容器（单元测试和 CI 用，秒起）
 """
 

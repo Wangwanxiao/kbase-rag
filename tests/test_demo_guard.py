@@ -154,7 +154,7 @@ def test_client_ip_takes_first_forwarded_entry() -> None:
 
 
 def test_client_ip_without_proxy_headers_is_unknown() -> None:
-    """本机直连没有这些头 —— 说明限流会退化成"全体共用一个桶"，得让人看得见。"""
+    """直连请求没有这些头 —— 说明限流会退化成"全体共用一个桶"，得让人看得见。"""
     assert demo.client_ip({}) == "unknown"
 
 

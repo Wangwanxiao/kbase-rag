@@ -5,7 +5,7 @@
 | 日期 | 2026-12-02 |
 | 语料 | `data/ecom/docs`，13 篇，全部 AIGC 虚构 |
 | 切分 | 256 token / overlap 0%（`reports/chunk_grid.json` 六组网格选定） |
-| collection | `ecom_docs_v1`（308 块，本机 Milvus） |
+| collection | `ecom_docs_v1`（308 块，本地 Milvus） |
 | golden | `eval/ecom_golden_v2.json`，37 条（有答案 35 / 应拒答 2） |
 | 复现 | `MILVUS_COLLECTION=ecom_docs_v1 python -m kbase eval --golden ecom_golden_v2.json --json reports/ecom_baseline_v1.json` |
 

@@ -2,7 +2,7 @@
 
 这份文档说明每个接口怎么调、返回的字段是什么意思、想改行为该动哪一行。
 服务默认跑在 `http://127.0.0.1:8081`（`docker compose --profile app`）或
-`uvicorn kbase.api:app --port 8084`（本机进程）。
+`uvicorn kbase.api:app --port 8081`（本地进程）。
 
 ## 一、页面与接口控制台
 
@@ -36,7 +36,7 @@
 | `POST` | `/api/badcases` | 记一条 badcase |
 | `GET` | `/api/badcases` | 列出 badcase |
 | `PATCH` | `/api/badcases/{id}` | 改状态 `open` / `fixed` |
-| `GET` | `/cases/list`、`POST /cases/save` | golden 标注（本机开发用） |
+| `GET` | `/cases/list`、`POST /cases/save` | golden 标注（本地开发用） |
 | `POST` | `/ingest` | 灌库 |
 | `GET` | `/eval` | 跑 golden set |
 

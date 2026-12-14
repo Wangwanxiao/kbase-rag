@@ -4,13 +4,13 @@
 
 | 形态 | 适用 | 外网 | GPU | 数据出域 |
 |---|---|---|---|---|
-| A 开发本机 | 学习链路、调分块与检索 | 需要（下模型） | 不需要 | ⚠️ LLM 走云端会把问题文本发出去 |
+| A 开发机 | 学习链路、调分块与检索 | 需要（下模型） | 不需要 | ⚠️ LLM 走云端会把问题文本发出去 |
 | B Docker 全栈 | POC、给业务方演示 | 首次构建时需要 | 不需要 | 同上 |
 | C 内网离线 | 生产、涉密现场 | **一次都不需要** | 7B 需要 | 不出域 |
 
 ---
 
-## A · 开发本机（无 Docker 应用，只容器化向量库）
+## A · 开发机（无 Docker 应用，只容器化向量库）
 
 ```bash
 docker compose up -d etcd standalone
@@ -83,7 +83,7 @@ compose 只保留真正随环境变化的 `MILVUS_URI` 与 LLM 三件套，避�
    原来是 `COPY src` 之后一句 `pip install ".[api,local]"`：src 里改一行，下面全部依赖重新下过。
    这才是"构建动辄十几分钟"的真正原因，不是 torch 大。
 6. **`ARG PIP_INDEX_URL` 可选换源 + pip 缓存挂 BuildKit 卷 + `PIP_DEFAULT_TIMEOUT=120`**。
-   本机实测：PyPI 直连 30~40kB/s，aliyun 同一个 grpcio 68.9kB/s；
+   弱网实测：PyPI 直连 30~40kB/s，aliyun 同一个 grpcio 68.9kB/s；
    pip 默认 15s socket 超时会在下载中途抛 `TimeoutError` 直接把整层打死，
    放宽到 120s 重试 10 次 + 缓存卷，中断的重建才不用从头下过。
    默认值仍是官方 PyPI，CI 行为不变；换源只影响那一层之后的缓存键，
@@ -133,7 +133,7 @@ docker run --rm -v kbase-rag_hf-cache:/data -v "$PWD":/in alpine:3.19 \
 
 同时在 `.env` 里设 **`HF_HUB_OFFLINE=1`**（compose 已透传这个变量）。
 
-只把 `HF_ENDPOINT` 留空**不够**：`huggingface_hub` 还是会尝试联网并做 5 轮指数退避。本机 A/B 实测（模型已经在缓存卷里，权重都能 100% 加载）：
+只把 `HF_ENDPOINT` 留空**不够**：`huggingface_hub` 还是会尝试联网并做 5 轮指数退避。A/B 实测（模型已经在缓存卷里，权重都能 100% 加载）：
 
 | 设置 | 启动结果 |
 |---|---|
@@ -162,7 +162,7 @@ LLM_API_KEY=<现场发的 key>
 LLM_BASE_URL=
 ```
 
-C-1 的 vLLM 起法见 [README 私有化部署](../README.md#私有化部署)。量化与吞吐压测**目前没有实测数据**——本机无 NVIDIA 独显，不要在交付材料里承诺吞吐数字。
+C-1 的 vLLM 起法见 [README 私有化部署](../README.md#私有化部署)。量化与吞吐压测**目前没有实测数据**——本项目没有 GPU 压测环境，不要在交付材料里承诺吞吐数字。
 
 ### 4. 数据与持久性
 
@@ -201,7 +201,7 @@ cloudflared tunnel --url http://127.0.0.1:8081
 # 日志里那行 https://xxxx.trycloudflare.com 就是公网链接，Ctrl+C 即下线
 ```
 
-不想在开发机上装 cloudflared 二进制，就用官方镜像跑，效果一样（本机实测用的是这条）：
+不想在开发机上装 cloudflared 二进制，就用官方镜像跑，效果一样（实测用的是这条）：
 
 ```bash
 docker run -d --name kbase-tunnel \
@@ -283,7 +283,7 @@ python -m kbase demo-log --all      # 连 /health 心跳一起看（默认藏掉
 已知边界，讲的时候要主动说，别等人问：
 
 - `trycloudflare.com` 是**快速隧道**，官方定位是开发/演示而非生产：链接随机、进程重启就换、
-  有隐性流量限制。笔记本合盖即下线。
+  有隐性流量限制。开发机休眠或关机即下线。
 - 只读不等于私有。链接一旦被转发，任何人都能用那 8 个 dept 提问。
   真要按人管控，得加鉴权（`X-Demo-Key` 或接统一登录），那属于接入层改造。
 - 限流是**单进程固定窗口**，多副本部署时实际限额乘副本数，重启清零。
@@ -301,13 +301,13 @@ python -m kbase demo-log --all      # 连 /health 心跳一起看（默认藏掉
 |---|---|---|
 | `error from registry: denied` 拉 minio | MinIO 2025 年从 Docker Hub 撤了公共镜像，quay.io 401 | 本实现已改成免对象存储；见 compose 顶部注释 |
 | `STL_SORT are only supported on numeric field`（code=1100） | VARCHAR/ARRAY 不能用 STL_SORT | 用 `INVERTED`；`store.py` 已按类型分流 |
-| `UnicodeEncodeError: 'gbk' codec` | 中文 Windows 一旦输出被重定向就回落 GBK | `config.py` 启动时重设 stdout 为 UTF-8 |
+| `UnicodeEncodeError: 'gbk' codec` | Windows 控制台一旦输出被重定向就回落 GBK | `config.py` 启动时重设 stdout 为 UTF-8 |
 | 下载模型无进展、连缓存目录都不建 | 直连 huggingface.co 挂死 | `HF_ENDPOINT` 默认 hf-mirror.com；内网则预置缓存卷 |
 | 客户端 `docker pull` 卡在 torch | 默认 PyPI 慢 | 用清华镜像；或改用离线镜像 |
 | ingest "成功"但检索为空 | 版本号没变被跳过 / 容器里数据目录没设 | `ingest --force`；检查 `KB_DATA_DIR` |
 | 模型明明在缓存里，启动还是要卡 2 分钟；容器重启后 3 分钟才 healthy | `huggingface_hub` 仍在联网重试（5 轮退避），与缓存无关 | 设 `HF_HUB_OFFLINE=1`；实测 6.9s vs 2 分钟，见上文形态 C |
 | Milvus 起来但连不上 | 健康检查有 45s 预热，`depends_on` 不够 | compose 用 `condition: service_healthy`；手工起就等 healthz 变绿 |
-| 中文 Windows 上用 `curl` 调接口报 `There was an error parsing the body` | 终端把中文请求体按 GBK 编码发出去，服务端拿到的不是合法 UTF-8 JSON | 把 body 写成 UTF-8 文件用 `--data-binary @body.json`，或改用 Python/Postman 发；**这不是应用 bug，现场很容易被误判成接口坏了** |
+| Windows 上用 `curl` 调接口报 `There was an error parsing the body` | 终端把中文请求体按 GBK 编码发出去，服务端拿到的不是合法 UTF-8 JSON | 把 body 写成 UTF-8 文件用 `--data-binary @body.json`，或改用 Python/Postman 发；**这不是应用 bug，现场很容易被误判成接口坏了** |
 | 端口 8080 起不来：`ports are not available ... bind: Only one usage of...` | 同一台机器别的项目已在占 8080 | 本仓库应用端口用 **8081**；换环境时先 `netstat -ano \| findstr :8080` |
 
 `docker compose logs -f standalone` 与 `docker compose exec app python -m kbase info` 是这两个形态里最先看的两条命令。

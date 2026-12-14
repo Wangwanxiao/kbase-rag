@@ -4,7 +4,7 @@ Milvus 不存原文语义，只存这些向量；搜索时把问题也编码成�
 然后按距离找最近的 K 个分块，这就是向量检索。
 
 两种后端，接口一致，切配置就能换：
-  local  —— 本机 CPU 跑 bge-small-zh-v1.5。数据不出机器，离线也能跑，零成本。
+  local  —— CPU 跑 bge-small-zh-v1.5。数据不出机器，离线也能跑，零成本。
   openai —— 任何 OpenAI 兼容的 /embeddings 接口（DashScope、或自建的 bge-m3 服务）。
 """
 

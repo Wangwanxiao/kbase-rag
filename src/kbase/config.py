@@ -10,10 +10,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# ── Windows 中文控制台编码修正 ────────────────────────────────────────────────
+# ── Windows 控制台编码修正 ──────────────────────────────────────────────────
 # Python 在交互式终端下用 UTF-8，但一旦输出被管道或重定向（`| more`、写日志文件、
 # CI 里收集 stdout），Windows 就回落到 GBK(cp936)，此时任何中文之外的符号（✓ ✗ ℃ ±）
-# 都会抛 UnicodeEncodeError 直接崩掉进程。中文 Windows 服务器上输出被重定向时必现。
+# 都会抛 UnicodeEncodeError 直接崩掉进程。Windows 服务器上输出被重定向时必现。
 # 统一在最早被导入的 config 模块里把 stdout/stderr 钉成 UTF-8。
 if sys.platform == "win32":
     for _stream in (sys.stdout, sys.stderr):
@@ -26,7 +26,7 @@ if sys.platform == "win32":
 ROOT = Path(__file__).resolve().parents[2]
 
 # 必须在 import sentence_transformers 之前设置 HF_HOME，
-# 否则 HuggingFace 会把模型下载到用户目录下那个带中文的账户路径里，编码问题最容易出在那儿
+# 否则 HuggingFace 会把模型下载到用户目录，缓存位置不受项目控制
 os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "huggingface"))
 
 # 读 .env（不存在也不报错，全部走默认值 → clone 下来即可运行）
@@ -86,7 +86,7 @@ class Settings:
     top_k: int
 
     # ── 公网演示闸门（见 demo.py） ──
-    # 默认 0：本机开发和 CI 都能用 /ingest、/eval。
+    # 默认 0：本地开发和 CI 都能用 /ingest、/eval。
     demo_mode: bool
     demo_rate_limit: int     # demo_mode=1 时，每个来源 IP 每 60 秒允许的请求数
     demo_log: str            # 访问留痕的 JSONL 路径（相对当前工作目录）

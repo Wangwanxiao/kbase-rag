@@ -109,7 +109,7 @@ if (_APP_DIR / "assets").is_dir():
 # 演示闸门的限流状态。demo_mode=0 时这个对象只是躺着，不会被访问。
 _limiter = demo.RateLimiter(limit=settings.demo_rate_limit, window=60)
 
-# 访问留痕只在演示档开：本机开发时每个请求都往磁盘追加一行纯属噪音，
+# 访问留痕只在演示档开：本地开发时每个请求都往磁盘追加一行纯属噪音，
 # 而且 CI 与本地跑出来的日志路径会互相踩。
 _access_log = demo.AccessLog(path=Path(settings.demo_log), salt=settings.demo_ip_salt)
 
@@ -647,7 +647,7 @@ def documents_delete(doc_id: str) -> dict:
     return {"deleted": doc_id, "scenario": doc["scenario"]}
 
 
-# ── golden 标注后台（仅本机开发模式；演示档由 demo.BLOCKED_PATHS 整体关掉） ──
+# ── golden 标注后台（仅本地开发模式；演示档由 demo.BLOCKED_PATHS 整体关掉） ──
 
 DEFAULT_GOLDEN = {"ecom": "ecom_golden_v2.json"}
 MAX_CASES_BYTES = 2_000_000

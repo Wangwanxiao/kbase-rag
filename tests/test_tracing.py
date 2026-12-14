@@ -2,7 +2,7 @@
 
 不依赖真实 Langfuse：用 fake client 验证「输入/输出/用量/错误」四个字段的去向，
 以及请求树结构（根 span → retriever 子观察 → generation 挂在父 span 上）。
-真实连通性由本机配 .env 后手动验证。
+真实连通性由本地配 .env 后手动验证。
 """
 
 from __future__ import annotations

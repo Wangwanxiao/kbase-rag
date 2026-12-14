@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "wangwanxiao" }]
+authors = [{ name = "wwx" }]
 keywords = ["rag", "milvus", "langchain", "vllm", "private-deployment", "evaluation"]
 
 # 运行时最小集：只跑检索（本地 CPU embedding 走 [local]，起服务走 [api]）

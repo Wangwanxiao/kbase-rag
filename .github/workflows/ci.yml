@@ -102,7 +102,7 @@ jobs:
 
       # 刻意用文档里那一条命令，而不是 docker build + docker run：
       # 这样 CI 验证的就是"用户照 README 敲的那串字"，compose 文件写坏、
-      # healthcheck 太短、端口冲突这类问题都能在这里暴露。本机实测约 5 分钟。
+      # healthcheck 太短、端口冲突这类问题都能在这里暴露。实测约 5 分钟。
       - name: Full stack up（build + etcd + Milvus + app）
         run: docker compose --profile app up -d --build
 

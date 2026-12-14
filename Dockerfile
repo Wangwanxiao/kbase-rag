@@ -22,11 +22,11 @@ ENV PATH=/opt/venv/bin:$PATH
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch
 
 # 依赖镜像源：默认官方 PyPI（CI 就用这个，行为不变），国内开发机可 --build-arg 换掉。
-# 不是洁癖：实测本机直连 PyPI 稳定在 30~40kB/s，一个 7.4MB 的 grpcio 要跑 3 分钟，
+# 不是洁癖：弱网环境实测直连 PyPI 稳定在 30~40kB/s，一个 7.4MB 的 grpcio 要跑 3 分钟，
 # 而且跑到一半连接被重置过（exit 255）；换 aliyun 后同一个包 68.9kB/s，不再断流。
 ARG PIP_INDEX_URL=https://pypi.org/simple
 ENV PIP_INDEX_URL=${PIP_INDEX_URL}
-# pip 默认 socket 超时 15s，本机这条链路会在一半处把连接凉掉（实测
+# pip 默认 socket 超时 15s，这条链路会在一半处把连接断掉（实测
 # `TimeoutError: The read operation timed out` 直接把整层构建打死）。
 # 放宽到 120s 多试几次，配合下面的缓存卷，中断的重建不用从头下过。
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10

@@ -41,7 +41,7 @@ services:
     volumes:
       - milvus-data:/var/lib/milvus    # local storage 与 WAL 都落在这里
     ports:
-      - "127.0.0.1:19530:19530"        # 只绑回环：本机进程可访问，不对局域网暴露
+      - "127.0.0.1:19530:19530"        # 只绑回环：宿主机进程可访问，不对局域网暴露
       - "127.0.0.1:9091:9091"          # 健康检查与 metrics
     deploy:
       resources:
@@ -107,7 +107,7 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-glm-4-flash}
-      # 公网演示闸门。0 = 本机全功能（默认，CI 的 ingest/eval 步骤依赖它）；
+      # 公网演示闸门。0 = 本地全功能（默认，CI 的 ingest/eval 步骤依赖它）；
       # 1 = 只读演示档：关掉 /ingest /eval /docs /redoc /openapi.json，
       # 强制请求带真实 dept，并给每个来源 IP 限流。详见 src/kbase/demo.py
       KB_DEMO_MODE: ${KB_DEMO_MODE:-0}
