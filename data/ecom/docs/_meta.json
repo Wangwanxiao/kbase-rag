@@ -1,0 +1,65 @@
+{
+  "01_2025年度财务分析报告_水印版.pdf": {
+    "doc_id": "ecom-fin-2025",
+    "title": "星辰商城 2025 年度财务分析报告",
+    "doc_type": "manual",
+    "equipment": "财务",
+    "line": "总部",
+    "dept_scope": [
+      "finance"
+    ],
+    "version": 1
+  },
+  "02_组织架构与部门职责手册.docx": {
+    "doc_id": "ecom-org",
+    "title": "星辰商城组织架构与部门职责手册",
+    "doc_type": "manual",
+    "equipment": "组织人事",
+    "line": "总部",
+    "dept_scope": [
+      "cs",
+      "aftersales",
+      "logistics",
+      "member",
+      "risk",
+      "finance",
+      "hr",
+      "ops"
+    ],
+    "version": 1
+  },
+  "03_招聘管理制度与岗位说明书_水印版.pdf": {
+    "doc_id": "ecom-hr-recruit",
+    "title": "星辰商城招聘管理制度与岗位说明书",
+    "doc_type": "manual",
+    "equipment": "人力资源",
+    "line": "总部",
+    "dept_scope": [
+      "hr"
+    ],
+    "version": 1
+  },
+  "04_人员名册与考勤管理制度.docx": {
+    "doc_id": "ecom-hr-attendance",
+    "title": "星辰商城人员名册与考勤管理制度",
+    "doc_type": "manual",
+    "equipment": "人力资源",
+    "line": "总部",
+    "dept_scope": [
+      "hr"
+    ],
+    "version": 1
+  },
+  "05_2025年度综合运营报告_水印版.pdf": {
+    "doc_id": "ecom-ops-2025",
+    "title": "星辰商城 2025 年度综合运营报告",
+    "doc_type": "manual",
+    "equipment": "运营",
+    "line": "总部",
+    "dept_scope": [
+      "ops",
+      "finance"
+    ],
+    "version": 1
+  }
+}

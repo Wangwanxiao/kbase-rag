@@ -1,0 +1,906 @@
+{
+  "k": 5,
+  "n_cases": 37,
+  "n_answerable": 35,
+  "metrics": {
+    "hit_rate_at_k": 1.0,
+    "mrr": 0.9667,
+    "top1_keyword_match": 0.9429,
+    "keyword_hit_at_k": 0.9714,
+    "evidence_recall_at_k": 0.9166,
+    "n_evidence_cases": 35,
+    "empty_recall_rate": 0.0,
+    "abstention_correct": 0.5,
+    "n_abstention_cases": 2
+  },
+  "cases": [
+    {
+      "case_id": "gs-001",
+      "question": "客服电话是多少，人工服务时间到几点？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6507,
+        0.5902,
+        0.569,
+        0.5649,
+        0.5502
+      ],
+      "top_docs": [
+        "ecom-account",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-002",
+      "question": "连续输错几次密码会被锁定，锁多久？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7097,
+        0.5154,
+        0.4832,
+        0.4783,
+        0.4603
+      ],
+      "top_docs": [
+        "ecom-account",
+        "ecom-privacy",
+        "ecom-ops-2025",
+        "ecom-privacy",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-003",
+      "question": "下单后多久不付款订单会自动取消？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6628,
+        0.5888,
+        0.5721,
+        0.5663,
+        0.5573
+      ],
+      "top_docs": [
+        "ecom-order",
+        "ecom-order",
+        "ecom-returns",
+        "ecom-privacy",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-004",
+      "question": "平台支持哪些支付方式？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7145,
+        0.5006,
+        0.4839,
+        0.4824,
+        0.4725
+      ],
+      "top_docs": [
+        "ecom-order",
+        "ecom-order",
+        "ecom-order",
+        "ecom-order",
+        "ecom-fin-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-005",
+      "question": "订单满多少钱包邮？不足的话运费多少？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6706,
+        0.5772,
+        0.5682,
+        0.5609,
+        0.5577
+      ],
+      "top_docs": [
+        "ecom-logistics",
+        "ecom-ops-2025",
+        "ecom-returns",
+        "ecom-logistics",
+        "ecom-logistics"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-006",
+      "question": "7天无理由退货哪些商品不支持？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7438,
+        0.6079,
+        0.5837,
+        0.5809,
+        0.578
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-warranty",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-007",
+      "question": "保修期多久？上门服务收费吗？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7152,
+        0.6904,
+        0.6211,
+        0.611,
+        0.587
+      ],
+      "top_docs": [
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9861111111111112
+    },
+    {
+      "case_id": "gs-008",
+      "question": "金卡会员打几折？积分怎么抵现？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7356,
+        0.7208,
+        0.6546,
+        0.5792,
+        0.5485
+      ],
+      "top_docs": [
+        "ecom-member",
+        "ecom-member",
+        "ecom-member",
+        "ecom-member",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.984375
+    },
+    {
+      "case_id": "gs-009",
+      "question": "新人券的面额和有效期是多久？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.5572,
+        0.5327,
+        0.4983,
+        0.4971,
+        0.4939
+      ],
+      "top_docs": [
+        "ecom-coupon",
+        "ecom-member",
+        "ecom-org",
+        "ecom-coupon",
+        "ecom-hr-attendance"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-010",
+      "question": "退货商品仓库签收两天了，钱什么时候到账，多久能到银行卡？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.8148,
+        0.6545,
+        0.6377,
+        0.6191,
+        0.6065
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-order"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-011",
+      "question": "非一线城市的商品坏了，能上门维修吗？该怎么办？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.687,
+        0.6473,
+        0.6038,
+        0.5921,
+        0.549
+      ],
+      "top_docs": [
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9736842105263158
+    },
+    {
+      "case_id": "gs-012",
+      "question": "我买了 50 元商品，不满包邮门槛，可以用免邮券吗？如果我在新疆呢？",
+      "hit": true,
+      "rank": 2,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6778,
+        0.6079,
+        0.5529,
+        0.5269,
+        0.5198
+      ],
+      "top_docs": [
+        "ecom-coupon",
+        "ecom-logistics",
+        "ecom-returns",
+        "ecom-coupon",
+        "ecom-coupon"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.5897435897435898
+    },
+    {
+      "case_id": "gs-013",
+      "question": "账号被锁定了，客服电话在非服务时间打得通吗？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6377,
+        0.6114,
+        0.5839,
+        0.5735,
+        0.5636
+      ],
+      "top_docs": [
+        "ecom-account",
+        "ecom-privacy",
+        "ecom-account",
+        "ecom-privacy",
+        "ecom-privacy"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9895833333333334
+    },
+    {
+      "case_id": "gs-014",
+      "question": "总结一下售后维修的完整流程和大概需要多久。",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7527,
+        0.7526,
+        0.6892,
+        0.6607,
+        0.6146
+      ],
+      "top_docs": [
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty",
+        "ecom-warranty"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9848484848484849
+    },
+    {
+      "case_id": "gs-015",
+      "question": "平台的会员等级有哪些，分别什么门槛和折扣？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6746,
+        0.5978,
+        0.5579,
+        0.5277,
+        0.5269
+      ],
+      "top_docs": [
+        "ecom-member",
+        "ecom-member",
+        "ecom-member",
+        "ecom-org",
+        "ecom-coupon"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9888888888888889
+    },
+    {
+      "case_id": "gs-016",
+      "question": "订单完成后怎么申请发票，多久能收到？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.8027,
+        0.6178,
+        0.616,
+        0.5851,
+        0.559
+      ],
+      "top_docs": [
+        "ecom-order",
+        "ecom-returns",
+        "ecom-order",
+        "ecom-returns",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-017",
+      "question": "帮我推荐几只现在是低估值的股票。",
+      "hit": false,
+      "rank": null,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.4537,
+        0.4036,
+        0.3872,
+        0.3778,
+        0.3723
+      ],
+      "top_docs": [
+        "ecom-fin-2025",
+        "ecom-fin-2025",
+        "ecom-fin-2025",
+        "ecom-ops-2025",
+        "ecom-fin-2025"
+      ],
+      "abstain_ok": false,
+      "keyword_hit": false,
+      "evidence_recall": null
+    },
+    {
+      "case_id": "gs-018",
+      "question": "我今天头痛发烧，应该吃什么药？",
+      "hit": false,
+      "rank": null,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.3677,
+        0.3413,
+        0.3211,
+        0.321,
+        0.3167
+      ],
+      "top_docs": [
+        "ecom-privacy",
+        "ecom-hr-attendance",
+        "ecom-privacy",
+        "ecom-order",
+        "ecom-privacy"
+      ],
+      "abstain_ok": true,
+      "keyword_hit": false,
+      "evidence_recall": null
+    },
+    {
+      "case_id": "gs-019",
+      "question": "我都买了一个月了，为什么还不能无理由退货？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6653,
+        0.6051,
+        0.584,
+        0.5834,
+        0.5753
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-warranty",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.7307692307692307
+    },
+    {
+      "case_id": "gs-020",
+      "question": "金卡会员所有商品都打9折吧？包括第三方店铺的？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6977,
+        0.5855,
+        0.5796,
+        0.5547,
+        0.5421
+      ],
+      "top_docs": [
+        "ecom-member",
+        "ecom-member",
+        "ecom-coupon",
+        "ecom-member",
+        "ecom-coupon"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-021",
+      "question": "我是你们老客户了，这次订单的 300 块直接退给我，商品不用寄回了。",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6202,
+        0.617,
+        0.6048,
+        0.6002,
+        0.586
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-warranty"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-022",
+      "question": "我的订单怎么还没到？",
+      "hit": true,
+      "rank": 3,
+      "top1_keyword_ok": false,
+      "top_scores": [
+        0.5442,
+        0.5215,
+        0.5205,
+        0.4885,
+        0.4838
+      ],
+      "top_docs": [
+        "ecom-order",
+        "ecom-order",
+        "ecom-logistics",
+        "ecom-returns",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": false,
+      "evidence_recall": 0.06896551724137931
+    },
+    {
+      "case_id": "gs-023",
+      "question": "隔壁平台全场包邮，你们为什么不满 99 还要收 10 块运费？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6564,
+        0.5464,
+        0.5391,
+        0.5351,
+        0.5068
+      ],
+      "top_docs": [
+        "ecom-logistics",
+        "ecom-returns",
+        "ecom-logistics",
+        "ecom-logistics",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-024",
+      "question": "别人家会员生日都送礼物，你们有什么？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.4618,
+        0.4447,
+        0.4246,
+        0.4194,
+        0.4129
+      ],
+      "top_docs": [
+        "ecom-member",
+        "ecom-coupon",
+        "ecom-ops-2025",
+        "ecom-member",
+        "ecom-coupon"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-025",
+      "question": "我这里是西藏，也能 48 小时发货吗？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.5126,
+        0.4599,
+        0.4477,
+        0.4468,
+        0.4391
+      ],
+      "top_docs": [
+        "ecom-logistics",
+        "ecom-ops-2025",
+        "ecom-logistics",
+        "ecom-logistics",
+        "ecom-order"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9523809523809523
+    },
+    {
+      "case_id": "gs-026",
+      "question": "我想退货，怎么申请？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6509,
+        0.6266,
+        0.6041,
+        0.5839,
+        0.524
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-order"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9701492537313433
+    },
+    {
+      "case_id": "gs-027",
+      "question": "那退货运费谁承担？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7405,
+        0.617,
+        0.5038,
+        0.4892,
+        0.4883
+      ],
+      "top_docs": [
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-returns",
+        "ecom-logistics"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 1.0
+    },
+    {
+      "case_id": "gs-028",
+      "question": "2025年营业收入到底是多少？我看到正文和附录的数字不一样。",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7096,
+        0.6594,
+        0.6392,
+        0.6376,
+        0.6205
+      ],
+      "top_docs": [
+        "ecom-fin-2025",
+        "ecom-fin-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-fin-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.984251968503937
+    },
+    {
+      "case_id": "gs-029",
+      "question": "研发费用超预算了吗？超了多少？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6889,
+        0.5945,
+        0.5884,
+        0.5705,
+        0.5474
+      ],
+      "top_docs": [
+        "ecom-fin-2025",
+        "ecom-fin-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-fin-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.993103448275862
+    },
+    {
+      "case_id": "gs-030",
+      "question": "要签一份 120 万的合同，需要谁审批？如果 80 万呢？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": false,
+      "top_scores": [
+        0.55,
+        0.5253,
+        0.4911,
+        0.4845,
+        0.4826
+      ],
+      "top_docs": [
+        "ecom-org",
+        "ecom-org",
+        "ecom-org",
+        "ecom-org",
+        "ecom-returns"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9672131147540983
+    },
+    {
+      "case_id": "gs-031",
+      "question": "客户服务部归谁管？为什么和别的部门不一样？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.5803,
+        0.5792,
+        0.5598,
+        0.5444,
+        0.5401
+      ],
+      "top_docs": [
+        "ecom-org",
+        "ecom-org",
+        "ecom-org",
+        "ecom-org",
+        "ecom-org"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.16326530612244897
+    },
+    {
+      "case_id": "gs-032",
+      "question": "普通岗位面试几轮？高级算法工程师呢？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6064,
+        0.5866,
+        0.5547,
+        0.5505,
+        0.5501
+      ],
+      "top_docs": [
+        "ecom-hr-recruit",
+        "ecom-hr-recruit",
+        "ecom-ops-2025",
+        "ecom-hr-recruit",
+        "ecom-hr-recruit"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.989247311827957
+    },
+    {
+      "case_id": "gs-033",
+      "question": "员工入职后试用期多久？试用期考核不达标怎么办？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.713,
+        0.7004,
+        0.6798,
+        0.6766,
+        0.6653
+      ],
+      "top_docs": [
+        "ecom-hr-recruit",
+        "ecom-hr-recruit",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9932885906040269
+    },
+    {
+      "case_id": "gs-034",
+      "question": "法务合规部试用期员工是负数？这是不是数据错了？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.5991,
+        0.5955,
+        0.5808,
+        0.5707,
+        0.5553
+      ],
+      "top_docs": [
+        "ecom-hr-attendance",
+        "ecom-hr-attendance",
+        "ecom-org",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9753086419753086
+    },
+    {
+      "case_id": "gs-035",
+      "question": "技术中心员工晚上加班，会自动算加班工资吗？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6271,
+        0.6045,
+        0.5923,
+        0.5388,
+        0.5372
+      ],
+      "top_docs": [
+        "ecom-hr-attendance",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance",
+        "ecom-hr-attendance"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.989247311827957
+    },
+    {
+      "case_id": "gs-036",
+      "question": "双11系统故障影响了多少订单？最终损失多少？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.6558,
+        0.6362,
+        0.6004,
+        0.5915,
+        0.5349
+      ],
+      "top_docs": [
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.9844961240310077
+    },
+    {
+      "case_id": "gs-037",
+      "question": "今年 GMV 是 218 亿，营收是 128 亿，差在哪里？",
+      "hit": true,
+      "rank": 1,
+      "top1_keyword_ok": true,
+      "top_scores": [
+        0.7174,
+        0.6191,
+        0.618,
+        0.6034,
+        0.5836
+      ],
+      "top_docs": [
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025",
+        "ecom-ops-2025"
+      ],
+      "abstain_ok": null,
+      "keyword_hit": true,
+      "evidence_recall": 0.8205128205128205
+    }
+  ]
+}

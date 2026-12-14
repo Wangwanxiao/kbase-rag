@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-02T16:20:35+08:00",
+  "corpus": {
+    "docs": 13,
+    "golden_cases": 37,
+    "top_k": 5
+  },
+  "embedding": {
+    "provider": "local",
+    "model": "BAAI/bge-small-zh-v1.5"
+  },
+  "grid": [
+    {
+      "chunk_tokens": 256,
+      "overlap_ratio": 0.0,
+      "n_chunks": 308,
+      "token_stats": {
+        "p50": 140,
+        "p95": 248,
+        "max": 256,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9667,
+        "top1_keyword_match": 0.6571,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.9166,
+      "seconds": 6.3
+    },
+    {
+      "chunk_tokens": 256,
+      "overlap_ratio": 0.1,
+      "n_chunks": 328,
+      "token_stats": {
+        "p50": 140,
+        "p95": 229,
+        "max": 235,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9667,
+        "top1_keyword_match": 0.6571,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.8974,
+      "seconds": 6.2
+    },
+    {
+      "chunk_tokens": 320,
+      "overlap_ratio": 0.0,
+      "n_chunks": 283,
+      "token_stats": {
+        "p50": 138,
+        "p95": 310,
+        "max": 320,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9524,
+        "top1_keyword_match": 0.6286,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.9137,
+      "seconds": 5.6
+    },
+    {
+      "chunk_tokens": 320,
+      "overlap_ratio": 0.1,
+      "n_chunks": 297,
+      "token_stats": {
+        "p50": 139,
+        "p95": 278,
+        "max": 296,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9667,
+        "top1_keyword_match": 0.6571,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.9143,
+      "seconds": 5.3
+    },
+    {
+      "chunk_tokens": 384,
+      "overlap_ratio": 0.0,
+      "n_chunks": 267,
+      "token_stats": {
+        "p50": 138,
+        "p95": 360,
+        "max": 384,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9667,
+        "top1_keyword_match": 0.6571,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.907,
+      "seconds": 5.2
+    },
+    {
+      "chunk_tokens": 384,
+      "overlap_ratio": 0.1,
+      "n_chunks": 273,
+      "token_stats": {
+        "p50": 138,
+        "p95": 333,
+        "max": 370,
+        "over_512": 0
+      },
+      "metrics": {
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9524,
+        "top1_keyword_match": 0.6286,
+        "empty_recall_rate": 0.0,
+        "abstention_correct": 0.5,
+        "n_abstention_cases": 2
+      },
+      "evidence_recall_at_5": 0.9072,
+      "seconds": 5.5
+    }
+  ],
+  "best": {
+    "chunk_tokens": 256,
+    "overlap_ratio": 0.0,
+    "selection": "hit_rate@5 → evidence_recall@5 → mrr → 更少的超长块"
+  },
+  "current_default": {
+    "chunk_tokens": 256,
+    "overlap_ratio": 0.0
+  },
+  "total_seconds": 54.5
+}

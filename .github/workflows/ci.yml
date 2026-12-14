@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# 同一分支的新提交取消旧运行，省 CI 分钟数
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── 1. 纯逻辑：不连库、不下模型，2 秒级反馈 ──────────────────
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # 只装 dev：单测刻意不依赖 torch 与 Milvus，这样 lint/test 的反馈是秒级的
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts
+
+      - name: Unit tests
+        # --cov 才会真正激活 pytest-cov；只写 --cov-report 是静默无操作
+        run: pytest --cov --cov-report=term-missing
+
+  # ── 2. 检索评测：真 Milvus + 真 embedding，产出指标并做门禁 ──
+  retrieval-eval:
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      # GitHub runner 在海外，直连 HF 比走镜像快；项目默认值是给国内开发机用的
+      HF_ENDPOINT: https://huggingface.co
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # 用仓库里的 compose 起库：顺带验证 docker-compose.yml 本身没写坏
+      - name: Start Milvus
+        run: |
+          docker compose up -d etcd standalone
+          docker compose up --wait --wait-timeout 300 standalone
+
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: hf-${{ hashFiles('src/kbase/config.py') }}-bge-small-zh-v1.5
+
+      - name: Install
+        # 先按 CPU 索引装 torch：否则 sentence-transformers 会拖下 CUDA wheel 和一堆
+        # nvidia-* 包（5GB+），runner 上光是解压就吃掉一半以上时间。与 Dockerfile 同一做法。
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e ".[dev,local]"
+
+      - name: Ingest corpus
+        run: python -m kbase ingest --force
+
+      - name: Evaluate retrieval
+        # 指标 JSON 无论如何都要落盘并上传，所以先跑 eval；step summary 单独一步，
+        # 渲染脚本挂掉不会把评测结果一起带下水
+        run: python -m kbase eval --json reports/ci_metrics.json --min-hit-rate 0.90
+
+      - name: Write step summary
+        if: always()
+        run: python scripts/ci_step_summary.py reports/ci_metrics.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-metrics
+          path: reports/ci_metrics.json
+          if-no-files-found: warn
+
+  # ── 3. 镜像与全栈：只在主干跑，PR 上不浪费分钟数 ───────────────
+  image:
+    needs: retrieval-eval
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+    env:
+      # GitHub runner 在海外，直连 HF 比走镜像快；compose 里的默认值是给国内开发机用的
+      HF_ENDPOINT: https://huggingface.co
+    steps:
+      - uses: actions/checkout@v4
+
+      # 刻意用文档里那一条命令，而不是 docker build + docker run：
+      # 这样 CI 验证的就是"用户照 README 敲的那串字"，compose 文件写坏、
+      # healthcheck 太短、端口冲突这类问题都能在这里暴露。本机实测约 5 分钟。
+      - name: Full stack up（build + etcd + Milvus + app）
+        run: docker compose --profile app up -d --build
+
+      - name: 等 app healthcheck 变绿
+        run: |
+          for i in $(seq 1 40); do
+            s=$(docker inspect --format '{{.State.Health.Status}}' kbase-app)
+            echo "$i/40: $s"
+            [ "$s" = "healthy" ] && exit 0
+            [ "$s" = "unhealthy" ] && break
+            sleep 15
+          done
+          docker compose logs --tail=80 app
+          exit 1
+
+      # 向量库卷在 CI 上是全新的（0 行），不灌库的话冒烟必然空召回。
+      # 这一条也是 DEPLOYMENT.md 形态 B 里写的那条命令，CI 照抄文档。
+      - name: 容器内灌库
+        run: docker compose exec -T app python -m kbase ingest --force
+
+      - name: 接口冒烟（检索必须真出结果）
+        run: |
+          curl -fsS http://127.0.0.1:8081/health
+          python3 scripts/ci_smoke_api.py

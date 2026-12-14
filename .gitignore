@@ -1,0 +1,56 @@
+# 虚拟环境与缓存（torch 与 HF 模型体积大，绝不入库）
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 密钥与本地配置：.env 里有 LLM_API_KEY，绝对不能提交
+.env
+.env.local
+*.key
+
+# 容器数据卷（本机调试时可能落到目录）
+volumes/
+data/milvus/
+
+# 文档管理状态目录：上传的原始文件与 registry.db，属于运行时数据不入库
+data/state/
+
+# React 前端：依赖与本地构建缓存不入库；构建产物 src/kbase/web/app 是要入库的
+webapp/node_modules/
+webapp/.vite/
+
+# 打包产物
+dist/
+build/
+*.egg-info/
+
+# 评测报告：基线是证据需要入库，临时/批量对照产物不入库
+reports/*
+!reports/chunk_grid.json
+!reports/ecom_baseline_v1.json
+!reports/ecom_baseline_v1_badcases.md
+!reports/agent_compare.json
+!reports/agent_compare_digest.txt
+!reports/ragas_ecom_golden_v2_*.json
+
+# 标注后台（/cases）保存 golden 时留下的备份与半成品，不入库
+eval/*.bak
+eval/*.tmp
+
+# 本地草稿
+*.log
+tmp/
+
+# IDE 配置与 Office 打开文档时的锁文件：属于本机环境，不入库
+.idea/
+~$*
+
+# 演示档访问留痕：里面是访客提的问题，属于"别人说的话"，绝不入库。
+# 要看就读 docs/DEPLOYMENT.md 的 D 节，用 python -m kbase demo-log
+logs/

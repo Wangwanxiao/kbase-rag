@@ -1,0 +1,141 @@
+name: kbase-rag
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Milvus Standalone，但**不挂 MinIO/S3 对象存储**。
+#
+# 原因：MinIO 已在 2025 年从 Docker Hub 撤下公共镜像（quay.io 同样 401），
+# 而内网环境通常不允许随意拉外网镜像。Milvus 支持 common.storageType=local，
+# 直接把段数据（segment）写进本地磁盘卷，代价是单机不能弹性扩缩，
+# 换来的是「一条命令起库、离线可交付、数据不出机器」。
+#
+# 需要集群形态时，把这一段换回 minio + 分布式部署即可，业务代码零改动。
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+      - etcd-data:/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 30s
+    networks: [rag]
+
+  standalone:
+    image: milvusdb/milvus:v2.4.15
+    container_name: kbase-milvus
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      COMMON_STORAGETYPE: local        # ← 关键：免对象存储
+      MILVUS_LOG_LEVEL: error
+    volumes:
+      - milvus-data:/var/lib/milvus    # local storage 与 WAL 都落在这里
+    ports:
+      - "127.0.0.1:19530:19530"        # 只绑回环：本机进程可访问，不对局域网暴露
+      - "127.0.0.1:9091:9091"          # 健康检查与 metrics
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+    depends_on:
+      etcd:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 20s
+      timeout: 15s
+      retries: 30
+      start_period: 45s
+    networks: [rag]
+
+  # Milvus 可视化面板（可选）：docker compose --profile ui up -d
+  # 打开 http://127.0.0.1:8000 ，地址填 standalone:19530。
+  attu:
+    image: zilliz/attu:v2.4
+    container_name: kbase-attu
+    environment:
+      MILVUS_URL: standalone:19530
+    ports:
+      - "127.0.0.1:8000:3000"
+    depends_on:
+      - standalone
+    profiles: ["ui"]
+    networks: [rag]
+
+  # 应用服务（FastAPI + React 构建产物）。首次构建要拉 torch，所以放在 profile 里：
+  #   docker compose --profile app up -d --build
+  # 起来后 http://127.0.0.1:8081/docs 是可交互的接口文档。
+  # 没有复用 8080：compose 的 attu 面板占用 8000，宿主 8080 也常被其他服务占用。
+  app:
+    build:
+      context: .
+      args:
+        # 国内开发机上传染过这个：PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+        # CI 与海外机器留空即用官方 PyPI
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: kbase-rag:local
+    container_name: kbase-app
+    environment:
+      MILVUS_URI: http://standalone:19530      # 走 compose 内部网络，不暴露 Milvus 端口
+      MILVUS_COLLECTION: ecom_docs_v1
+      # CLI 灌库的默认语料目录；服务启动时播种注册表也用这一个
+      KB_DATA_DIR: /app/data/ecom/docs
+      KB_ECOM_DATA_DIR: /app/data/ecom/docs
+      # 注册表 SQLite 与上传原文件的根目录，必须落在卷里，否则重建容器全丢
+      KB_STATE_DIR: /app/data/state
+      EMBEDDING_PROVIDER: local
+      # 默认走国内镜像；海外 runner 上用环境变量覆盖成 huggingface.co
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://hf-mirror.com}
+      # config.py 会自动判断：模型已在缓存卷 → 自动置 1。不置的后果实测过：
+      # 每个进程启动都要对 HF 发"有没有更新"的联网校验，2 分钟内端口不监听，
+      # 容器 healthcheck 连续约 3 分钟 unhealthy 才转绿。缓存为空（全新环境、
+      # CI 的 image job 首次下载）→ 保持联网。这里仍保留显式覆盖的口子。
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      # 语料与评测集的路径已在 Dockerfile 里钉好，这里只覆盖"随环境而变"的东西
+      # LLM 后端在这里切换：默认智谱 GLM（有免费档），只填 LLM_API_KEY 就能用；
+      # 不填 key 则接口只返回检索结果（无 key 也能演示链路）
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-glm-4-flash}
+      # 公网演示闸门。0 = 本机全功能（默认，CI 的 ingest/eval 步骤依赖它）；
+      # 1 = 只读演示档：关掉 /ingest /eval /docs /redoc /openapi.json，
+      # 强制请求带真实 dept，并给每个来源 IP 限流。详见 src/kbase/demo.py
+      KB_DEMO_MODE: ${KB_DEMO_MODE:-0}
+      KB_DEMO_RATE_LIMIT: ${KB_DEMO_RATE_LIMIT:-30}
+      # 访问留痕（只读档才写）。挂出来是为了在宿主直接读，不必进容器翻文件；
+      # 读的时候用 python -m kbase demo-log，公网侧没有对应接口。
+      KB_DEMO_LOG: ${KB_DEMO_LOG:-/app/logs/demo_access.jsonl}
+      # 只影响显示：日志一律按 UTC 存，读的时候换成这个时区。
+      # 容器默认是 UTC，不设的话 demo-log 打出来的时间比墙上钟慢 8 小时，很容易误判"几点来的"。
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - hf-cache:/var/lib/kbase-rag/hf          # 模型缓存用卷，避开 Windows 中文路径 bind mount
+      - app-state:/app/data/state              # 注册表 + 上传原文件：重建容器不丢文档
+      - ./logs:/app/logs                       # 演示档访问留痕，见 docs/DEPLOYMENT.md 的 D 节
+    ports:
+      - "127.0.0.1:8081:8000"
+    depends_on:
+      standalone:
+        condition: service_healthy
+    profiles: ["app"]
+    networks: [rag]
+
+volumes:
+  etcd-data:
+  milvus-data:
+  hf-cache:
+  app-state:
+
+networks:
+  rag:
+    driver: bridge

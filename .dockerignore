@@ -1,0 +1,41 @@
+# 构建上下文只该包含"镜像真正要的东西"：pyproject / README / LICENSE / src / data / eval / scripts。
+# 加这个文件之前，`docker build` 每次要把 .venv（含 torch，1GB+）和 .cache/huggingface
+# 一起打包传给 daemon —— 上下文传输就是构建的第一道慢关卡，而且在弱网下会直接把
+# 连接耗死（实测连续三次 build 死在 580s 附近，报错是 read timeout 而不是编译错误）。
+.venv/
+.cache/
+.git/
+.github/
+
+# Python 产物：镜像里由 pip 重装，不需要宿主机那份
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 镜像不用：文档与单测走仓库，不进容器
+docs/
+tests/
+reports/
+
+# 运行期产物绝不能进镜像：访客提问的留痕、临时请求体、本地密钥
+logs/
+tmp/
+*.log
+.env
+.env.local
+volumes/
+data/milvus/
+
+# 文档管理的运行时状态（上传原文件 + registry.db）：本地调试数据绝不能打进镜像，
+# 否则交付出去的镜像里带着测试文档，而且会覆盖挂卷后的注册表初始化。
+data/state/
+
+# React 前端源码与 node_modules 不进镜像：构建产物已随 src 打包装进 site-packages
+webapp/
